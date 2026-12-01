@@ -1,0 +1,373 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,graphicx}
+\usepackage{microtype}
+\usepackage{placeins}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{xurl}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Pp}{\mathbb{P}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\fall}[2]{(#1)_{\underline{#2}}}
+\newcommand{\rise}[2]{(#1)^{\overline{#2}}}
+\newcommand{\cB}{\mathcal{B}}
+
+\title[Early clique cores in negative-offset preferential attachment]{Early clique cores survive: an integrable limit representation and an environment obstruction in negative-offset preferential attachment}
+
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics, The Hebrew University of Jerusalem, Edmond J. Safra Campus, Givat Ram, Jerusalem 9190401, Israel}
+\email{yspennstate@gmail.com}
+
+\date{December 1, 2026}
+
+\begin{document}
+
+\begin{abstract}
+For sequential affine preferential attachment started from two vertices joined by $m \ge 3$ parallel edges with negative offset $-m < \delta < 0$, we prove a clique-core limit representation for $r$-clique counts $K_{r,n}$ ($4 \le r \le m + 1$). Put $\beta = (m+\delta)/(2m+\delta) \in (0, 1/2)$, $k = r - 1$, $p = k\beta$, and $H_n = \sum_{j=3}^n j^{-p}$. When $p \le 1$, $K_{r,n}/H_n \to L_r = \fall{m}{k}\sum_{|S|=k} C(S)\prod_{i\in S} Z_i$ in $L^1$ with core-truncation error $O(M^{-(r-3)\beta})$; when $p > 1$, $K_{r,n}$ converges to an unbounded integer-valued limit. For $p \le 1$, varying row~$3$ yields a strictly concave quadratic in $M_{13}$, so $L_r$ is not measurable with respect to the Beta environment $\cB$. We identify the Dey--Terlov Open Question~8.5 series as a non-atomic power sum of the $Z_i$, ruling it out for $p > 1$ and obstructing coupling-level equality for $p \le 1$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Start at time $n = 2$ with vertices $1$ and $2$ joined by $m \ge 3$ parallel edges. At each arrival $j \ge 3$, vertex $j$ sends $m$ edges sequentially to older vertices in $\{1, \dots, j - 1\}$, choosing each endpoint with probability proportional to its current degree plus a fixed negative offset $-m < \delta < 0$, with degrees updated after every edge and vertex $j$ ineligible during its own arrival. Writing $M_{ij}$ ($i < j$) for the edge multiplicity between $i$ and $j$ (so $M_{12} = m$), we study the unordered multiplicity $r$-clique count
+\begin{equation}\label{eq:count}
+K_{r,n} = \sum_{1 \le i_1 < \dots < i_r \le n} \prod_{1 \le a < b \le r} M_{i_a i_b}, \qquad 4 \le r \le m + 1.
+\end{equation}
+
+Subgraph expectation orders and conditional concentration criteria in preferential attachment were developed by Garavaglia and Stegehuis~\cite{GS}, and topological Betti-number asymptotics of preferential-attachment clique complexes were studied in~\cite{SSYH,Siu}. For the sequential model above, Dey and Terlov~\cite[Section~2.1 and Lemma~3.5]{DT} analyzed the Beta urn representation and established the expectation regimes of $K_{r,n}$; in~\cite[Open Question~8.5]{DT}, they asked whether normalized $r$-clique counts converge to a single-index infinite Beta series.
+
+In this paper, using the notation collected in Table~\ref{tab:notation}, we resolve the $L^1$ limit structure of $K_{r,n}$ across all three scaling regimes ($p < 1$, $p = 1$, and $p > 1$, where $p = (r - 1)\beta$) and isolate an exact coupling obstruction to the single-index Beta proposal. Intuitively, when $-m < \delta < 0$, early vertices accumulate heavy degree weights at rate $j^{-\beta}$ ($\beta < 1/2$), so almost every large $r$-clique is formed by a late arriving vertex $j$ connecting simultaneously to all $k = r - 1$ vertices of an early $k$-clique core $S$. Unlike triangles ($r = 3$), whose unique two-vertex seed core $\{1, 2\}$ is deterministic, a core of size $k \ge 3$ necessarily contains random early edges such as the attachments of vertex~$3$. Because those early edges are determined outside the Beta environment $\cB$ and are never averaged away by late arrivals, the limit $L_r$ retains genuine edge randomness beyond $\cB$.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Principal notation used throughout the paper.}
+\label{tab:notation}
+\begin{tabular}{@{}p{.19\textwidth}p{.74\textwidth}@{}}
+\toprule
+Symbol & Meaning \\ \midrule
+$m, \delta$ & Edges per arrival ($m \ge 3$) and negative offset ($-m < \delta < 0$). \\
+$r, k$ & Clique size $4 \le r \le m + 1$ and core size $k = r - 1 \ge 3$. \\
+$a, c, \beta$ & $a = m + \delta > 0$, $c = 2m + \delta > 0$, and $\beta = a/c \in (0, 1/2)$. \\
+$\fall{m}{d}, \rise{x}{d}$ & Falling factorial $m(m-1)\cdots(m-d+1)$ and rising factorial $x(x+1)\cdots(x+d-1)$. \\
+$\psi_i, q_i, Q_i, \cB$ & Independent Betas ($\psi_1 = 1$), $q_i = 1 - \psi_i$, $Q_i = \prod_{t=2}^i q_t$ ($Q_1 = 1$), and $\cB = \sigma(\psi_i : i \ge 1)$. \\
+$\theta_{ij}, W, Z_i$ & Conditional edge probabilities $\psi_i Q_{j-1}/Q_i$, limit $W = \lim_{n\to\infty} n^\beta Q_n > 0$, and $Z_i = W \psi_i / Q_i$. \\
+$C(S), Y_{S,j}$ & Core clique multiplicity $\prod_{u < v \text{ in } S} M_{uv}$ and late attachment product $\prod_{i \in S} M_{ij}$ ($j > \max S$). \\
+$p, H_n, L_r, L_{r,M}$ & Exponent $p = k\beta$, normalization $H_n = \sum_{j=3}^n j^{-p}$, core series~\eqref{eq:main}, and $\max S \le M$ truncation. \\
+$x_s, \eta$ & Kernel exponents $x_s = (r - s) - \beta(r + 1 - 2s)$ and core tail margin $\eta = (r - 3)\beta > 0$. \\
+$B_k, c_k$ & Single-index Beta series~\eqref{eq:B} and Gamma constant $c_k = \lim_{n\to\infty} n^{k\beta}\prod_{t=2}^n \E[q_t^k]$. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Main results}\label{sec:main}
+
+All random variables below are realized on the infinite Beta-and-independent-edge probability space constructed in Lemma~\ref{lem:coupling}, whose finite projections match the sequential model identically.
+
+\begin{theorem}[Clique-core limit representation]\label{thm:main}
+Let $m \ge 3$, $-m < \delta < 0$, $4 \le r \le m + 1$, $k = r - 1$, $\beta = (m+\delta)/(2m+\delta)$, and $p = k\beta$.
+\begin{enumerate}
+\item If $p > 1$, then $K_{r,n} \uparrow K_{r,\infty} < \infty$ almost surely and in $L^1$, where the integer-valued limit $K_{r,\infty}$ has unbounded support and is nonconstant.
+\item If $p \le 1$, then
+\begin{equation}\label{eq:main}
+\frac{K_{r,n}}{H_n} \longrightarrow L_r := \fall{m}{k} \sum_{S \subset \N,\, |S| = k} C(S) \prod_{i \in S} Z_i \qquad \text{in } L^1.
+\end{equation}
+The series $L_r$ is finite and strictly positive almost surely, with $0 < \E L_r < \infty$. Consequently, in $L^1$,
+\[
+\frac{K_{r,n}}{\log n} \longrightarrow L_r \quad (p = 1), \qquad
+\frac{K_{r,n}}{n^{1 - p}} \longrightarrow \frac{L_r}{1 - p} \quad (p < 1),
+\]
+and $K_{r,n}/\E K_{r,n} \to L_r/\E L_r$.
+\item Let $K_{r,n}^{\le M}$ denote the contribution of $r$-cliques whose $k$ oldest vertices lie in $\{1, \dots, M\}$, and let $L_{r,M}$ be the corresponding partial sum of~\eqref{eq:main}. For $p \le 1$, there exists $A = A(m, \delta, r) < \infty$ such that, with $\eta = (r - 3)\beta > 0$,
+\begin{equation}\label{eq:tail}
+\sup_{n \ge 3} \E\!\left[\frac{K_{r,n} - K_{r,n}^{\le M}}{H_n}\right] \le A M^{-\eta}, \qquad
+\E[L_r - L_{r,M}] \le A M^{-\eta}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Residual early-edge obstruction]\label{thm:obstruction}
+Assume $p \le 1$. Conditional on $\cB$ and all attachment rows other than row~$3$, write $q = M_{13}$ and $M_{23} = m - q$. Almost surely there exist finite nonnegative random variables $A_0, B_0, C_0, D_0$, measurable with respect to that conditioning, such that $D_0 > 0$ almost surely and
+\begin{equation}\label{eq:quadratic}
+L_r = A_0 + B_0 q + C_0(m - q) + D_0 q(m - q).
+\end{equation}
+Under this conditioning, $q \sim \operatorname{Bin}(m, 1 - \psi_2)$ has full support on $\{0, \dots, m\}$. Hence $L_r$ is not $\cB$-measurable, and
+\begin{equation}\label{eq:nonconcentration}
+\frac{K_{r,n} - \E[K_{r,n} \mid \cB]}{H_n} \longrightarrow L_r - \E[L_r \mid \cB] \neq 0 \qquad \text{in } L^1,
+\end{equation}
+meaning that the $L^1$ limit has strictly positive $L^1$ norm. When $r = 4$, $D_0 = \fall{m}{3}\, m Z_1 Z_2 Z_3$ identically.
+\end{theorem}
+
+\begin{theorem}[Properties and limitations of the single-index Beta series]\label{thm:beta}
+For every $k \ge 3$ and $0 < \beta < 1/2$, the series proposed in~\cite[Open Question~8.5]{DT} is almost surely finite, integrable, and non-atomic, and equals
+\begin{equation}\label{eq:B}
+B_k = \sum_{i=1}^\infty \frac{\psi_i^k}{\prod_{t=2}^i \E[q_t^k]} \prod_{t=i+1}^\infty \frac{q_t^k}{\E[q_t^k]}
+    = \frac{1}{c_k} \sum_{i=1}^\infty Z_i^k, \qquad
+c_k = \prod_{h=0}^{k-1} \frac{\Gamma(1 + (\delta + h)/c)}{\Gamma(1 + (-m + h)/c)}.
+\end{equation}
+Consequently, when $p > 1$, $B_k$ cannot equal the limit of $K_{r,n}$ or $K_{r,n}/\E K_{r,n}$ even after any deterministic affine rescaling. When $p \le 1$, Theorem~\ref{thm:obstruction} rules out identifying $L_r$ with any $\cB$-measurable function (in particular any nonzero affine function of $B_k$) on this coupling; whether the marginal distributions of $L_r$ and a rescaled $B_k$ can nevertheless coincide remains open.
+\end{theorem}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\linewidth]{figures/phase_and_obstruction.pdf}
+\caption{Left: proved scaling exponent $\max(1 - (r - 1)\beta, 0)$ versus $-\delta/m$ (logarithmic growth occurs at the critical thresholds). Right: fixing the Beta environment $\cB$ and all rows $j \ge 4$ while varying $q = M_{13}$ changes a finite-core proxy for $L_4$ along a strictly concave quadratic.}
+\label{fig:phase}
+\end{figure}
+
+\section{Beta coupling and clique-kernel estimates}\label{sec:coupling}
+
+\begin{lemma}[Exact Beta coupling]\label{lem:coupling}
+Set $\psi_1 = 1$ and sample independent variables
+\[
+\psi_i \sim \operatorname{Beta}(a, b_i), \qquad b_i = c(i - 1) - m, \quad i \ge 2.
+\]
+Conditional on $\cB$, let each of the $m$ edges of row $j \ge 3$ choose its endpoint independently in $\{1, \dots, j - 1\}$ with probabilities $\theta_{ij} = \psi_i \prod_{t=i+1}^{j-1} (1 - \psi_t)$. Then the resulting unconditional multigraph has the exact distribution of the sequential affine preferential-attachment model.
+\end{lemma}
+
+\begin{proof}
+Because $\psi_1 = 1$, telescoping gives $\sum_{i=1}^{j-1} \theta_{ij} = 1$. After any finite attachment history, each edge landing at vertex $i$ contributes a factor $\psi_i$ together with $q_t = 1 - \psi_t$ for every $t$ strictly between $i$ and the arriving vertex, so the posterior distributions of the $\psi_t$ remain independent Betas. After arrival $n$ completes, the posterior first parameter of $\psi_t$ ($t \ge 2$) is $w_t = \deg_n(t) + \delta$, while its second parameter is $W_{t-1} = \sum_{i < t} (\deg_n(i) + \delta)$: right after vertex $t$ attaches its $m$ birth edges into $\{1, \dots, t - 1\}$, the older vertices have total degree $(2t - 3)m$ and total weight $(2m + \delta)(t - 1) - m = b_t$, and every subsequent edge landing strictly below $t$ increments both $W_{t-1}$ and the second parameter of $\psi_t$ by $1$ (including $t = 2$, where $b_2 = a = W_1$).
+
+Integrating $\theta_{i, n+1}$ against these independent posteriors yields
+\[
+\frac{w_i}{W_i} \prod_{t=i+1}^n \frac{W_{t-1}}{W_t} = \frac{w_i}{W_n} \qquad (i \ge 2),
+\]
+and the same telescoping yields $w_1/W_n$ for $i = 1$. Updating the posterior parameters edge by edge during arrival $n + 1$ reproduces the sequential reinforcement weights at every slot, and the unused variable $\psi_{n+1} \sim \operatorname{Beta}(a, b_{n+1})$ initiates the next step.
+\end{proof}
+
+\begin{lemma}[Positive product limits and $L^q$ convergence]\label{lem:product}
+Almost surely and in $L^q$ for every finite $q \ge 1$, $n^\beta Q_n \to W \in (0, \infty)$. For every fixed finite set $S \subset \N$, $\prod_{i \in S} j^\beta \theta_{ij} \to \prod_{i \in S} Z_i$ in every finite $L^q$ as $j \to \infty$. Moreover, for every positive integer $d$,
+\begin{equation}\label{eq:momentq}
+\E[q_t^d] = \frac{\rise{b_t}{d}}{\rise{a + b_t}{d}}, \qquad
+\prod_{t=2}^n \E[q_t^d] \sim c_d\, n^{-d\beta},
+\end{equation}
+with $c_d$ as in~\eqref{eq:B}.
+\end{lemma}
+
+\begin{proof}
+For nonnegative integers $u, v$, the Beta integral yields
+\begin{equation}\label{eq:mixed}
+\E[\psi_t^u q_t^v] = \frac{\rise{a}{u}\, \rise{b_t}{v}}{\rise{a + b_t}{u + v}}.
+\end{equation}
+For $0 < x < 1$, $0 \le -\log(1 - x) - x \le \frac{x^2}{2(1 - x)}$ and $(\log(1 - x))^2 \le \frac{x^2}{(1 - x)^2}$. Once $b_t > 2$, Beta integration gives $\E[\psi_t^2 / (1 - \psi_t)] = \frac{a(a+1)}{(b_t - 1)(a + b_t)} = O(t^{-2})$ and $\E[\psi_t^2/(1 - \psi_t)^2] = \frac{a(a+1)}{(b_t - 1)(b_t - 2)} = O(t^{-2})$, while $\E[\psi_t] = \frac{a}{a + b_t} = \frac{\beta}{t} + O(t^{-2})$. Hence $\E[\log q_t] = -\beta/t + O(t^{-2})$ and $\operatorname{Var}(\log q_t) = O(t^{-2})$ (with finite second moments for the finitely many early indices as well). By Kolmogorov's two-series theorem, $\log(n^\beta Q_n) = \sum_{t=2}^n \log q_t + \beta\log n$ converges almost surely to a finite limit, so $W \in (0, \infty)$ almost surely.
+
+Factoring~\eqref{eq:momentq} over $h = 0, \dots, d - 1$ gives
+\[
+\prod_{t=2}^n \E[q_t^d]
+= \prod_{h=0}^{d-1} \frac{\Gamma(n + (-m + h)/c)\, \Gamma(1 + (\delta + h)/c)}{\Gamma(1 + (-m + h)/c)\, \Gamma(n + (\delta + h)/c)}
+\sim c_d\, n^{-d\beta},
+\]
+which implies $\sup_n \E[(n^\beta Q_n)^d] < \infty$ for every integer $d \ge 1$ and hence $L^q$ convergence for all finite $q \ge 1$. For any fixed finite set $S$ and $J \ge \max S$,
+\[
+j^{|S|\beta} \prod_{i \in S} \theta_{ij}
+= \left(\prod_{i \in S} \psi_i \prod_{t=i+1}^J q_t\right) \left(j^\beta \prod_{t=J+1}^{j-1} q_t\right)^{|S|};
+\]
+the first factor is bounded by $1$ and the tail product converges in every finite $L^q$, completing the proof.
+\end{proof}
+
+\begin{lemma}[Uniform clique-kernel bound]\label{lem:kernel}
+For fixed $m, \delta, r$, there exist constants $0 < a_r \le A_r < \infty$ such that for all $1 \le i_1 < \dots < i_r$,
+\begin{equation}\label{eq:kernel}
+a_r \prod_{s=1}^r i_s^{-x_s} \le \E\!\left[\prod_{1 \le a < b \le r} \theta_{i_a i_b}\right] \le A_r \prod_{s=1}^r i_s^{-x_s},
+\qquad x_s = (r - s) - \beta(r + 1 - 2s).
+\end{equation}
+Furthermore, with $F_r = \prod_{s=1}^r \fall{m}{s - 1} > 0$,
+\begin{equation}\label{eq:countmoment}
+\E\!\left[\prod_{1 \le a < b \le r} M_{i_a i_b}\right] = F_r\, \E\!\left[\prod_{1 \le a < b \le r} \theta_{i_a i_b}\right].
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+In the product $\prod_{a < b} \theta_{i_a i_b}$, each selected index $i_s > 1$ contributes $\psi_{i_s}^{r - s} q_{i_s}^{(s - 1)(r - s)}$, whose expectation is $\asymp i_s^{-(r - s)}$ by~\eqref{eq:mixed} (and $i_1 = 1$ contributes $1$). Each unselected index $t \in (i_s, i_{s+1})$ contributes $q_t^{s(r - s)}$. Because $\log \E[q_t^h] = -h\beta/t + O(t^{-2})$ for every fixed integer $h \ge 0$, summing the $O(t^{-2})$ errors yields $\prod_{t=u+1}^{v-1} \E[q_t^h] \asymp (u/v)^{h\beta}$ uniformly over all $1 \le u < v$. Independence across $t$ factors the expectation, collecting at $i_s$ the total exponent
+\[
+(r - s) + \beta\bigl[(s - 1)(r - s + 1) - s(r - s)\bigr] = (r - s) - \beta(r + 1 - 2s) = x_s.
+\]
+Finally, conditional on $\cB$, distinct rows are independent multinomials with $\E[\prod_{a < s} M_{i_a i_s} \mid \cB] = \fall{m}{s - 1} \prod_{a < s} \theta_{i_a i_s}$ (including the deterministic row $2$), giving~\eqref{eq:countmoment}.
+\end{proof}
+
+\section{Proofs of the core representation and obstructions}\label{sec:proofs}
+
+\begin{proposition}[Convergence for a fixed core]\label{prop:fixed}
+For every deterministic subset $S \subset \N$ of size $k = r - 1$, if $p = k\beta \le 1$, then
+\begin{equation}\label{eq:fixed}
+\frac{C(S) \sum_{j = \max S + 1}^n Y_{S,j}}{H_n} \longrightarrow \fall{m}{k}\, C(S) \prod_{i \in S} Z_i
+\qquad \text{almost surely and in } L^2.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Condition on $\cB$ and all edge rows through $\max S$. The variables $Y_{S,j}$ ($j > \max S$) are conditionally independent, bounded in $[0, m^k]$, and have conditional means
+\[
+\mu_j = \fall{m}{k} \prod_{i \in S} \theta_{ij} \sim \fall{m}{k} \left(\prod_{i \in S} Z_i\right) j^{-p}.
+\]
+Weighted Ces\`aro convergence gives $H_n^{-1} \sum_{j = \max S + 1}^n \mu_j \to \fall{m}{k} \prod_{i \in S} Z_i$ almost surely (and in $L^2$ by Lemma~\ref{lem:product}). Writing $A_n = \sum_{j = \max S + 1}^n \mu_j \to \infty$, we have $\operatorname{Var}(Y_{S,j} \mid \cB, \text{rows} \le \max S) \le m^k \mu_j$, so $\sum_j \mu_j / A_j^2 < \infty$; the $L^2$-martingale convergence theorem and Kronecker's lemma yield $A_n^{-1}\sum_{j = \max S + 1}^n (Y_{S,j} - \mu_j) \to 0$ almost surely. Unconditionally, the centered sum has variance bounded by $m^k \sum_{j \le n} \E[\mu_j] = O_S(H_n)$, so dividing by $H_n$ sends the centered part to $0$ in $L^2$. Multiplying by the bounded core multiplicity $C(S)$ proves~\eqref{eq:fixed}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Grouping every $r$-clique by its $k$ oldest vertices gives the pathwise identity
+\begin{equation}\label{eq:decomposition}
+K_{r,n} = \sum_{|S| = k,\, \max S < n} C(S) \sum_{j = \max S + 1}^n Y_{S,j}.
+\end{equation}
+Since $\beta < 1/2$, $x_{s+1} - x_s = 2\beta - 1 < 0$, so for all $1 \le s \le k$,
+\begin{equation}\label{eq:summable}
+x_s \ge x_k = 1 + (r - 3)\beta = 1 + \eta > 1, \qquad x_r = k\beta = p.
+\end{equation}
+By Lemma~\ref{lem:kernel} and~\eqref{eq:summable}, dropping the ordering among $i_1, \dots, i_{k-1}$ and summing the convergent zeta series $\prod_{s=1}^{k-1} \zeta(x_s)$ yields
+\begin{equation}\label{eq:tailpre}
+\E\bigl[K_{r,n} - K_{r,n}^{\le M}\bigr]
+\le A H_n \sum_{i_1 < \dots < i_k,\, i_k > M} \prod_{s=1}^k i_s^{-x_s}
+\le A' H_n M^{-\eta}.
+\end{equation}
+When $p > 1$, $H_\infty = \sum_{j=3}^\infty j^{-p} < \infty$, so the same bound over all cores gives $\sup_n \E K_{r,n} < \infty$; monotone convergence gives $K_{r,n} \uparrow K_{r,\infty} \in L^1$. For any integer $N \ge 1$, a finite positive-probability history first forms a $k$-clique and then attaches $N$ successive newcomers to all $k$ of its vertices, so $\Pp(K_{r,\infty} \ge N) > 0$ for all $N$.
+
+Now assume $p \le 1$. For each fixed $M$, Proposition~\ref{prop:fixed} gives $K_{r,n}^{\le M}/H_n \to L_{r,M}$ in $L^1$. Letting $n \to \infty$ in~\eqref{eq:tailpre} gives $\E[L_{r,N} - L_{r,M}] \le A' M^{-\eta}$ for $N > M$, so $L_{r,M} \uparrow L_r$ in $L^1$ with $\E[L_r - L_{r,M}] \le A' M^{-\eta}$. Applying the triangle inequality (first $n \to \infty$, then $M \to \infty$) establishes~\eqref{eq:main} and~\eqref{eq:tail}, together with the explicit normalizations $\log n$ ($p = 1$), $n^{1 - p}/(1 - p)$ ($p < 1$), and $\E K_{r,n}$.
+
+For strict positivity, take any finite set $T \subset \N$ of size $\ell \le k - 1$. Conditional on $\cB$, the events $\{Y_{T,j} > 0\}$ ($j > \max T$) are independent with
+\[
+\Pp(Y_{T,j} > 0 \mid \cB) \ge m^{-\ell} \E[Y_{T,j} \mid \cB] \asymp_{\cB, T} j^{-\ell\beta}.
+\]
+Because $\ell\beta < k\beta \le 1$, $\sum_j j^{-\ell\beta} = \infty$, so by the second Borel--Cantelli lemma every finite target of size at most $k - 1$ is simultaneously hit by infinitely many later vertices almost surely. Starting from the seed edge $\{1, 2\}$, we inductively extend to a $k$-clique core $S$ with $C(S) > 0$; since every $Z_i > 0$, we obtain $L_r > 0$ almost surely and $\E L_r > 0$.
+\end{proof}
+
+\begin{corollary}[Anchored $4$-clique family]\label{cor:anchor}
+When $r = 4$ and $3\beta \le 1$, the contribution of $4$-cliques with oldest core $S = \{1, 2, 3\}$ satisfies
+\begin{equation}\label{eq:anchor}
+L_{123} = \fall{m}{3}\, m q(m - q) Z_1 Z_2 Z_3, \qquad q = M_{13}.
+\end{equation}
+It has a zero atom of exact mass $2 \rise{a}{m}/\rise{2a}{m}$ and mean
+\begin{equation}\label{eq:anchormean}
+\E L_{123} = \fall{m}{3}\, m^2(m - 1)
+\frac{\rise{a}{2}\rise{a}{2}}{\rise{2a}{4}}
+\frac{a \rise{b_3}{2}}{\rise{a + b_3}{3}}
+\frac{c_3}{\E[q_2^3]\, \E[q_3^3]}.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Since $C(\{1, 2, 3\}) = m q(m - q)$, Proposition~\ref{prop:fixed} gives~\eqref{eq:anchor}. Given $u = \psi_2 \sim \operatorname{Beta}(a, a)$, $q \sim \operatorname{Bin}(m, 1 - u)$ vanishes at $q \in \{0, m\}$, whose Beta-binomial probability is $2\rise{a}{m}/\rise{2a}{m}$. Writing $v = \psi_3$ and $T = \lim_{n\to\infty} n^\beta \prod_{t=4}^n q_t$ (independent of $u$ and $v$), we have $Z_1 Z_2 Z_3 = u(1 - u) v(1 - v)^2 T^3$, $\E[q(m - q) \mid u] = m(m - 1) u(1 - u)$, and $\E[T^3] = c_3 / (\E[q_2^3]\E[q_3^3])$, giving~\eqref{eq:anchormean}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:obstruction}]
+Realize every conditional row via independent uniforms. Conditioning on $\cB$ and all rows $j \neq 3$ leaves every $Z_i$ and every other row fixed while $q = M_{13} \sim \operatorname{Bin}(m, 1 - \psi_2)$ has full support on $\{0, \dots, m\}$. Partitioning cores $S$ according to whether $S$ contains neither edge of row~$3$, only $\{1, 3\}$, only $\{2, 3\}$, or both yields~\eqref{eq:quadratic} with
+\[
+D_0 = \fall{m}{k}\, m \sum_{S \supset \{1, 2, 3\},\, |S| = k}
+\left(\prod_{\substack{\{u, v\} \subset S \\ \{u, v\} \notin \{\{1,2\}, \{1,3\}, \{2,3\}\}}} M_{uv}\right) \prod_{i \in S} Z_i
+\]
+(where the empty product equals $1$ when $k = 3$). Because $L_r < \infty$ almost surely and every value $q \in \{0, \dots, m\}$ carries positive conditional probability, evaluating at $q \in \{0, 1, m\}$ shows $A_0, B_0, C_0, D_0 < \infty$ almost surely. For $k = 3$, $D_0 = \fall{m}{3}\, m Z_1 Z_2 Z_3 > 0$. For $k > 3$, applying the Borel--Cantelli extension argument from the proof of Theorem~\ref{thm:main} using rows $j \ge 4$ alone extends $\{1, 2, 3\}$ to a $k$-clique core with all edges outside row~$3$ present, so $D_0 > 0$ almost surely.
+
+Because $q \mapsto A_0 + B_0 q + C_0(m - q) + D_0 q(m - q)$ has constant negative second difference $-2 D_0 < 0$ on the $m + 1 \ge 4$ points $\{0, \dots, m\}$, it is nonconstant, giving strictly positive conditional variance and ruling out $\cB$-measurability. Finally, since $\E[\,\cdot \mid \cB]$ is an $L^1$ contraction, taking conditional expectations in~\eqref{eq:main} proves~\eqref{eq:nonconcentration}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:beta}]
+The infinite products in~\eqref{eq:B} converge almost surely by Lemma~\ref{lem:product}; at finite cutoff $n$, the $i$-th summand is $\psi_i^k \prod_{t=i+1}^n q_t^k / \prod_{t=2}^n \E[q_t^k]$, which tends to $Z_i^k / c_k$ as $n \to \infty$. By~\eqref{eq:mixed} and the uniform gap-product estimate, $\E[Z_i^k] \asymp i^{-k(1 - \beta)}$. Since $k \ge 3$ and $\beta < 1/2$, we have $k(1 - \beta) > 3/2 > 1$, so $\sum_{i=1}^\infty \E[Z_i^k] < \infty$ and $B_k \in L^1$.
+
+Condition on all $\psi_t$ except $u = \psi_2$, and set $T_2 = \lim_{n\to\infty} n^\beta \prod_{t=3}^n q_t > 0$. Then $Z_i$ ($i \ge 3$) is independent of $u$, while $Z_1 = (1 - u) T_2$ and $Z_2 = u T_2$, so
+\[
+c_k B_k = T_2^k \bigl(u^k + (1 - u)^k\bigr) + \sum_{i=3}^\infty Z_i^k.
+\]
+Because $u$ has a continuous Beta density and the nonconstant polynomial $u^k + (1 - u)^k$ has finite level sets, $B_k$ is conditionally and unconditionally non-atomic. Thus $B_k$ cannot match the integer-valued limit $K_{r,\infty}$ when $p > 1$ (even after affine rescaling), while Theorem~\ref{thm:obstruction} rules out coupling-level equality with $L_r$ when $p \le 1$.
+\end{proof}
+
+\section{Computational checks and scope}\label{sec:verify}
+
+The archived script \texttt{verify.py} (fixed seed $1760398$, single-threaded numerical execution) reproduces Figures~\ref{fig:phase} and~\ref{fig:finite} and checks all finite identities and numerical diagnostics:
+\begin{enumerate}
+\item Exact rational graph-by-graph enumeration comparing sequential P\'olya probabilities against integrated Beta likelihoods (Lemma~\ref{lem:coupling}) and birth-based versus direct clique counts~\eqref{eq:count} for $(m, n) \in \{(3, 4), (3, 5)\}$ at $\delta \in \{-1, -3/2, -2\}$ and $(m, n) = (4, 5)$ at $\delta = -3$.
+\item Direct verification of the uniform clique-kernel bounds~\eqref{eq:kernel}, the Gamma constants $c_d$, the finite-product reduction of~\eqref{eq:B}, the exact anchored zero atom and mean~\eqref{eq:anchormean} (at $m = 3, \delta = -2$: exact value $0.5673922207$ versus terminal-index $50{,}000$ kernel calculation $0.5674081791$), and the exact quadratic second difference $-2 D_0$ of Theorem~\ref{thm:obstruction} for $r \in \{4, 5, 6\}$.
+\item Coupled simulations ($100$ samples at $n = 16{,}000$, core cutoff $M = 600$) illustrating the approach of $K_{4,n}/H_n$ to the finite-core proxy $L_{4,M}$ in Figure~\ref{fig:finite}.
+\end{enumerate}
+
+The strict margin $x_k = 1 + (r - 3)\beta > 1$ is essential to the core-truncation bound~\eqref{eq:tail} and collapses at $r = 3$, where triangles behave differently. For $r \ge 4$ and $p \le 1$, deciding whether $L_r$ and a rescaled $B_k$ can accidentally share the same marginal distribution despite failing equality on the Beta coupling remains open.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\linewidth]{figures/finite_n_comparison.pdf}
+\caption{Coupled finite-$n$ diagnostics ($100$ samples at $n = 16{,}000$, core cutoff $M = 600$) comparing $K_{4,n}/H_n$ against the truncated core proxy at $\delta = -1.5$ ($p = 1$, logarithmic growth) and $\delta = -2.0$ ($p < 1$).}
+\label{fig:finite}
+\end{figure}
+
+\FloatBarrier
+
+\section*{Acknowledgements and funding}
+
+This paper builds directly on the preferential-attachment Beta representation and Open Question~8.5 of P.~S.~Dey and G.~Terlov~\cite{DT}, the subgraph expectation theory of A.~Garavaglia and C.~Stegehuis~\cite{GS}, and related clique-complex studies~\cite{SSYH,Siu}. While the sequential model, Beta coupling framework, and subgraph expectation exponents are prior work~\cite{DT,GS}, the clique-core $L^1$ limit representation with polynomial truncation rate (Theorem~\ref{thm:main}), the anchored $4$-clique mean and zero atom (Corollary~\ref{cor:anchor}), the row-$3$ quadratic non-measurability obstruction (Theorem~\ref{thm:obstruction}), and the non-atomic power-sum identification of $B_k$ excluding the bounded-count regime (Theorem~\ref{thm:beta}) are new contributions of this work. Research, literature verification, and computational checks were carried out by multiple AI agents, including OpenAI Codex, Anthropic Claude, and Google Gemini, connected to Math Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain Framework~\cite{BrainFramework}.
+
+This work was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, and by Heights Labs. It was also supported by Convex Nexus Capital, by the Israel Science Foundation (grant numbers 2258/19 and 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits programme (credit 530550103).
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. Both entities are acknowledged in the funding statement above.
+
+\section*{Data and code availability}
+
+The companion Zenodo record and public repository
+\url{https://github.com/yspennstate/preferential-attachment-clique-core-limits}
+archive the LaTeX source, vector figures, and standalone Python verification script (\texttt{verify.py}). No external datasets were generated or analysed.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+This paper builds on the prior work of the human mathematicians cited in the references (including~\cite{DT,GS,SSYH}), explicitly distinguishing existing literature results from the new contributions proved here. It was prepared during a multi-day, high-volume multi-agent research campaign (November--December 2026) under human oversight. The human author chose the problem, set the research agenda, guided the mathematical framing, and specified all research prompts, task specifications, and goals as author-directed instructions. Across the campaign, 2 coordinator sessions orchestrated 8 scoped worker sessions on this paper (within a parallel multi-machine campaign of over 100 agent sessions across 4 waves, including queued batch runs). These sessions spanned OpenAI Codex (model GPT-6.2), Anthropic Claude (Opus and Sonnet), and Google Gemini (Gemini 2.5 and Gemini 3.1 Pro).
+
+Work was decomposed into scoped subproblem briefs executed in parallel waves and reconciled through structured handoffs and shared research memory notes. Roles were separated by model family: OpenAI Codex sessions handled primary-source literature checks, proof drafting, counterexample construction on small and boundary cases (including the row-$3$ quadratic perturbation for $r \in \{4, 5, 6\}$, boundary analysis at $r = 3$ and $p = 1$, and exact small-multigraph enumerations), exact rational and numerical verification scripts (\texttt{verify.py}), and vector figure generation; fresh isolated OpenAI Codex and Google Gemini sessions performed 3 adversarial cold-referee passes; and Anthropic Claude and Google Gemini sessions handled mathematical auditing, exposition rewriting, notation checks, and LaTeX typesetting. Every AI output was treated as an untrusted candidate draft and accepted only after cross-checking. Cross-family disagreements were resolved by re-deriving contested steps from first principles, and invalid candidate claims (such as claiming that non-measurability with respect to $\cB$ rules out accidental marginal equality, or claiming uniformity as $\delta \downarrow -m$) were discarded during review. Bibliographic citations and external theorem numbers were checked against primary sources (including~\cite{DT,GS,SSYH,Siu}), verifying external theorem hypotheses verbatim to prevent fabricated or mismatched citations.
+
+Agents directly executed the standalone Python verification script (\texttt{verify.py}) combining exact rational arithmetic, exhaustive multigraph enumeration, kernel diagnostics, and coupled simulations (floating-point tolerance $10^{-10}$) passing 19337 assertions across 7 exact rational enumeration cases ($(m, n) \in \{(3,4),(3,5),(4,5)\}$), admissible parameter grids for $3 \le m \le 12$, and 100 runs ($n = 16000$, $M = 600$) of coupled finite-$n$ simulations, re-deriving load-bearing constants from scratch on small and boundary cases. No formal proof assistant was used for the proofs in this paper. All numerical checks, simulations, and figures serve strictly as numerical evidence and not as a proof. The LaTeX manuscript, figures, notation table, and cross-references were compiled and checked for clean typesetting and layout, with all companion code preserved in the public archive above. Internal AI review does not constitute journal peer review or formal certification; every theorem is proved under its stated hypotheses, and open questions remain marked as open.
+
+The human author directed and authorized the final release of this paper, stands behind every mathematical claim, citation, and any remaining error, and assumes full and sole scholarly responsibility.
+
+\begin{thebibliography}{99}
+
+\bibitem{DT}
+P.~S.~Dey and G.~Terlov,
+\emph{Limiting distributions of triangle counts in linear preferential attachment models},
+arXiv:2605.28776v1, 2026.
+
+\bibitem{GS}
+A.~Garavaglia and C.~Stegehuis,
+\emph{Subgraphs in preferential attachment models},
+Adv. in Appl. Probab. \textbf{51} (2019), no.~3, 898--926,
+\href{https://doi.org/10.1017/apr.2019.36}{doi:10.1017/apr.2019.36}, arXiv:1806.10406.
+
+\bibitem{SSYH}
+C.~Siu, G.~Samorodnitsky, C.~L.~Yu, and R.~He,
+\emph{The asymptotics of the expected Betti numbers of preferential attachment clique complexes},
+Adv. in Appl. Probab. \textbf{57} (2025), no.~3, 940--968,
+\href{https://doi.org/10.1017/apr.2024.66}{doi:10.1017/apr.2024.66}.
+
+\bibitem{Siu}
+C.~Siu,
+\emph{The topological behavior of preferential attachment graphs},
+arXiv:2406.17619v2, 2025.
+
+\bibitem{MathBrainRepo}
+Y.~Shmalo,
+\emph{Math Brain Public Repository},
+GitHub repository at commit \texttt{44fc2652c52c},
+\url{https://github.com/yspennstate/math-brain-public/tree/44fc2652c52c}, 2026.
+
+\bibitem{MathBrainPaper}
+Y.~Shmalo,
+\emph{Math Brain},
+Zenodo, \href{https://doi.org/10.5281/zenodo.24150837}{doi:10.5281/zenodo.24150837},
+\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}, 2026.
+
+\bibitem{BrainFramework}
+Y.~Shmalo,
+\emph{Brain Framework Public Repository},
+GitHub repository at commit \texttt{adfee1819ee9},
+\url{https://github.com/yspennstate/brain-framework-public/tree/adfee1819ee9}, 2026.
+
+\end{thebibliography}
+
+\end{document}
