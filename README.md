@@ -1,6 +1,6 @@
 # Early clique cores survive: an integrable limit representation and an environment obstruction in negative-offset preferential attachment
 
-**Author:** Yitzchak Shmalo (Einstein Institute of Mathematics, The Hebrew University of Jerusalem)
+**Author:** Yitzchak Shmalo (Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem)
 
 ## Summary
 This repository contains the LaTeX manuscript, vector figures, and standalone Python verification script (`verify.py`) establishing the $L^1$ clique-core limit representation and Beta-environment obstruction for $r$-clique counts ($4 \le r \le m + 1$) in sequential negative-offset affine preferential attachment ($m \ge 3$, $-m < \delta < 0$):
